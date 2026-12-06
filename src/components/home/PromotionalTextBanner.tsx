@@ -9,10 +9,10 @@ export function PromotionalTextBanner() {
           {/* Row 1 — Side-by-side text with comfortable breathing room */}
           <div className="w-full flex items-center justify-between px-2 sm:px-6 max-w-sm">
             <span className="font-['Bodoni_Moda',Georgia,serif] text-[30px] sm:text-[36px] uppercase tracking-[0.06em] sm:tracking-[0.08em] font-normal text-duskk-800 whitespace-nowrap leading-none">
-              STYLISH
+              CHERISH
             </span>
             <span className="font-['Bodoni_Moda',Georgia,serif] text-[30px] sm:text-[36px] uppercase tracking-[0.06em] sm:tracking-[0.08em] font-normal text-duskk-800 whitespace-nowrap leading-none">
-              BRAND
+              YOUR LOVE
             </span>
           </div>
 
@@ -28,7 +28,7 @@ export function PromotionalTextBanner() {
         <div className="hidden md:flex flex-row items-center justify-center md:gap-4 lg:gap-6 xl:gap-10 text-center">
           {/* Left Text */}
           <span className="font-['Bodoni_Moda',Georgia,serif] md:text-[42px] lg:text-[52px] xl:text-[60px] uppercase tracking-[0.06em] lg:tracking-[0.08em] font-normal text-duskk-800 whitespace-nowrap leading-none">
-            STYLISH
+            CHERISH
           </span>
 
           {/* Center Pill */}
@@ -40,7 +40,7 @@ export function PromotionalTextBanner() {
 
           {/* Right Text */}
           <span className="font-['Bodoni_Moda',Georgia,serif] md:text-[42px] lg:text-[52px] xl:text-[60px] uppercase tracking-[0.06em] lg:tracking-[0.08em] font-normal text-duskk-800 whitespace-nowrap leading-none">
-            BRAND
+            YOUR LOVE
           </span>
         </div>
       </div>
