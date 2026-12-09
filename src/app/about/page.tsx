@@ -34,7 +34,7 @@ export default function AboutPage() {
           {/* Hero Banner / Atelier Visual */}
           <div className="relative aspect-16/9 rounded-xl overflow-hidden shadow-2xl border border-duskk-200">
             <img
-              src="https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1200&q=85"
+              src="/images/about-duskk.jpg"
               alt="DUSKK Thoughtful Gifting"
               className="w-full h-full object-cover"
             />
