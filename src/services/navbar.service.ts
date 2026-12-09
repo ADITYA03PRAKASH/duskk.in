@@ -112,12 +112,18 @@ export async function getPublishedNavbarSettings(): Promise<NavbarAppearanceConf
       .eq("id", "default")
       .maybeSingle();
 
-    if (error || !data?.published_config) {
+    if (error) {
+      console.error("[NavbarService] Failed to fetch published navbar settings:", error.message);
+      return DEFAULT_NAVBAR_APPEARANCE;
+    }
+
+    if (!data?.published_config) {
       return DEFAULT_NAVBAR_APPEARANCE;
     }
 
     return normalizeNavbarConfig(data.published_config);
-  } catch {
+  } catch (err: any) {
+    console.error("[NavbarService] Unexpected error fetching published navbar settings:", err?.message || err);
     return DEFAULT_NAVBAR_APPEARANCE;
   }
 }

@@ -5,8 +5,15 @@ export const dynamic = "force-dynamic";
 
 export async function GET() {
   const settings = await getPublishedNavbarSettings();
-  return NextResponse.json({
-    success: true,
-    data: settings,
-  });
+  return NextResponse.json(
+    {
+      success: true,
+      data: settings,
+    },
+    {
+      headers: {
+        "Cache-Control": "no-store, max-age=0",
+      },
+    }
+  );
 }
