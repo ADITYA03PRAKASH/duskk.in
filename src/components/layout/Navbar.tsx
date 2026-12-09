@@ -157,14 +157,14 @@ export function Navbar({ initialPromoCoupon }: NavbarProps = {}) {
   const [shippingAnnouncement, setShippingAnnouncement] = useState<string>(
     () => {
       const now = Date.now();
-      return (now < shippingAnnouncementExpiry && cachedShippingAnnouncement)
+  return (now < shippingAnnouncementExpiry && cachedShippingAnnouncement)
         ? cachedShippingAnnouncement
         : "Complimentary Express Shipping Across India On Orders Above ₹999";
     }
   );
   const [categories, setCategories] = useState<NavCategoryItem[]>(() => {
     const now = Date.now();
-    return (now < categoriesExpiry && cachedCategories) ? cachedCategories : [];
+  return (now < categoriesExpiry && cachedCategories) ? cachedCategories : [];
   });
   const pathname = usePathname();
   const router = useRouter();
@@ -176,7 +176,7 @@ export function Navbar({ initialPromoCoupon }: NavbarProps = {}) {
         setShippingAnnouncement(text);
       }
     });
-    return () => {
+  return () => {
       isMounted = false;
     };
   }, []);
@@ -201,7 +201,7 @@ export function Navbar({ initialPromoCoupon }: NavbarProps = {}) {
         setPromoCoupon(coupon);
       }
     });
-    return () => {
+  return () => {
       isMounted = false;
     };
   }, [initialPromoCoupon]);
@@ -213,7 +213,7 @@ export function Navbar({ initialPromoCoupon }: NavbarProps = {}) {
         setCategories(cats);
       }
     });
-    return () => {
+  return () => {
       isMounted = false;
     };
   }, []);
@@ -223,7 +223,7 @@ export function Navbar({ initialPromoCoupon }: NavbarProps = {}) {
       setIsScrolled(window.scrollY > 20);
     };
     window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+  return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   // Close drawer & search on route change
@@ -239,7 +239,7 @@ export function Navbar({ initialPromoCoupon }: NavbarProps = {}) {
     } else {
       document.body.style.overflow = "";
     }
-    return () => {
+  return () => {
       document.body.style.overflow = "";
     };
   }, [isDrawerOpen]);
@@ -257,16 +257,59 @@ export function Navbar({ initialPromoCoupon }: NavbarProps = {}) {
     { name: "BUILD YOUR COMBO", href: "/build-your-combo", isSpecial: true },
     { name: "GIFT SETS & COMBOS", href: "/combos" },
     ...(categories.length > 0
-      ? categories.map((c) => ({ name: c.name, href: `/category/${c.slug}` }))
+      ? categories.map((c) => ({ name: c.name, href: `/category/${c.slug}`, isCategory: true }))
       : [
-          { name: "EARRINGS", href: "/category/earrings" },
-          { name: "NECKLACES", href: "/category/necklaces" },
-          { name: "PAYALS", href: "/category/payals" },
-          { name: "RINGS", href: "/category/rings" },
-          { name: "BRACELETS", href: "/category/bracelets" },
+          { name: "EARRINGS", href: "/category/earrings", isCategory: true },
+          { name: "NECKLACES", href: "/category/necklaces", isCategory: true },
+          { name: "PAYALS", href: "/category/payals", isCategory: true },
+          { name: "RINGS", href: "/category/rings", isCategory: true },
+          { name: "BRACELETS", href: "/category/bracelets", isCategory: true },
         ]),
     { name: "ABOUT", href: "/about" },
   ];
+
+  const [navAppearance, setNavAppearance] = useState({
+    leftImageUrl: "/images/santa.webp",
+    rightImageUrl: "/images/merry-christmas.webp",
+    showLeftDesktop: true,
+    showLeftMobile: true,
+    showRightDesktop: true,
+    showRightMobile: true,
+    outerBgColor: "#FFFFFF",
+    capsuleBgColor: "#F4C6D7",
+    textColor: "#800020",
+    hoverColor: "#C5A880",
+    activeColor: "#800020",
+  });
+
+  useEffect(() => {
+    fetch("/api/navbar")
+      .then((res) => res.json())
+      .then((json) => {
+        if (json?.success && json.data) {
+          setNavAppearance(json.data);
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const leftVisibilityClass =
+    navAppearance.showLeftMobile && navAppearance.showLeftDesktop
+      ? "flex"
+      : navAppearance.showLeftMobile
+      ? "flex md:hidden"
+      : navAppearance.showLeftDesktop
+      ? "hidden md:flex"
+      : "hidden";
+
+  const rightVisibilityClass =
+    navAppearance.showRightMobile && navAppearance.showRightDesktop
+      ? "flex"
+      : navAppearance.showRightMobile
+      ? "flex md:hidden"
+      : navAppearance.showRightDesktop
+      ? "hidden md:flex"
+      : "hidden";
 
   return (
     <>
@@ -293,89 +336,126 @@ export function Navbar({ initialPromoCoupon }: NavbarProps = {}) {
       {/* Main Sticky Navbar */}
       <header
         className={`sticky top-0 z-40 transition-all duration-300 ${isScrolled
-          ? "bg-[#FAF8F5]/95 backdrop-blur-md shadow-sm border-b border-[#EAE3DA] py-2 md:py-2.5"
-          : "bg-[#FAF8F5] border-b border-[#EAE3DA]/70 py-3 md:py-3.5"
+          ? "backdrop-blur-md shadow-sm border-b border-[#EAE3DA] py-2 md:py-2.5"
+          : "border-b border-[#EAE3DA]/70 py-2.5 md:py-3"
           }`}
+        style={{ backgroundColor: navAppearance.outerBgColor }}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* LEFT: Hamburger Menu Button */}
-          <div className="flex-1 flex items-center justify-start">
-            <button
-              onClick={() => setIsDrawerOpen(true)}
-              className="group flex items-center space-x-2 p-1.5 -ml-1.5 text-[#800020] hover:text-duskk-gold active:text-duskk-goldHover focus:outline-none focus-visible:text-duskk-gold transition-colors"
-              aria-label="Open navigation menu"
-            >
-              <Menu className="w-6 h-6 stroke-[1.8] group-hover:scale-105 transition-transform" />
-              <span className="hidden sm:inline-block text-[11px] uppercase tracking-[0.22em] font-medium text-[#800020] group-hover:text-duskk-gold group-active:text-duskk-goldHover transition-colors">
-                MENU
-              </span>
-            </button>
-          </div>
+        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 sm:gap-4">
+          {/* LEFT — Santa Image */}
+          {navAppearance.leftImageUrl && (
+            <div className={`flex-shrink-0 items-center ${leftVisibilityClass}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={navAppearance.leftImageUrl}
+                alt="Santa Claus, reindeer and sleigh"
+                className="h-8 sm:h-12 md:h-[84px] w-auto object-contain select-none"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = "/images/santa.webp";
+                }}
+              />
+            </div>
+          )}
 
-          {/* CENTER: Prominent Centered DUSKK Brand Logo */}
-          <div className="flex-shrink-0 flex items-center justify-center text-center px-2">
-            <Link href="/" className="inline-flex flex-col items-center group">
-              <div className="flex items-center justify-center">
-                {/* Original Gold Monogram D Logo — Enhanced Size */}
-                <div className="relative w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={D_LOGO_SRC}
-                    alt="D"
-                    className="w-full h-full object-contain filter drop-shadow-[0_1px_3px_rgba(197,168,128,0.35)]"
-                  />
+          {/* CENTER — DUSKK Navbar Capsule */}
+          <div
+            className="flex-1 max-w-4xl rounded-full px-3 sm:px-5 md:px-7 py-1.5 sm:py-2 flex items-center justify-between shadow-sm min-w-0"
+            style={{ backgroundColor: navAppearance.capsuleBgColor, color: navAppearance.textColor }}
+          >
+            {/* LEFT: Hamburger Menu Button */}
+            <div className="flex-1 flex items-center justify-start">
+              <button
+                onClick={() => setIsDrawerOpen(true)}
+                className="group flex items-center space-x-2 p-1.5 -ml-1.5 text-[#800020] hover:text-duskk-gold active:text-duskk-goldHover focus:outline-none focus-visible:text-duskk-gold transition-colors"
+                aria-label="Open navigation menu"
+              >
+                <Menu className="w-5 h-5 sm:w-6 sm:h-6 stroke-[1.8] group-hover:scale-105 transition-transform" />
+                <span className="hidden sm:inline-block text-[11px] uppercase tracking-[0.22em] font-medium text-[#800020] group-hover:text-duskk-gold group-active:text-duskk-goldHover transition-colors">
+                  MENU
+                </span>
+              </button>
+            </div>
+
+            {/* CENTER: Prominent Centered DUSKK Brand Logo */}
+            <div className="flex-shrink-0 flex items-center justify-center text-center px-1 sm:px-2">
+              <Link href="/" className="inline-flex flex-col items-center group">
+                <div className="flex items-center justify-center">
+                  {/* Original Gold Monogram D Logo — Enhanced Size */}
+                  <div className="relative w-8 h-8 sm:w-11 sm:h-11 md:w-12 md:h-12 flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-105">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={D_LOGO_SRC}
+                      alt="D"
+                      className="w-full h-full object-contain filter drop-shadow-[0_1px_3px_rgba(197,168,128,0.35)]"
+                    />
+                  </div>
+
+                  {/* Wordmark USKK in matching Luxury Serif — Enhanced Size */}
+                  <span className="font-serif text-2xl sm:text-3xl md:text-[38px] tracking-[0.22em] sm:tracking-[0.25em] uppercase font-bold text-[#800020] group-hover:text-duskk-gold group-active:text-duskk-goldHover group-focus-visible:text-duskk-gold transition-colors leading-none pl-1 sm:pl-1.5 select-none">
+                    USKK
+                  </span>
                 </div>
+              </Link>
+            </div>
 
-                {/* Wordmark USKK in matching Luxury Serif — Enhanced Size */}
-                <span className="font-serif text-3xl sm:text-4xl md:text-[42px] tracking-[0.25em] uppercase font-bold text-[#800020] group-hover:text-duskk-gold group-active:text-duskk-goldHover group-focus-visible:text-duskk-gold transition-colors leading-none pl-1 sm:pl-1.5 select-none">
-                  USKK
+            {/* RIGHT: Essential Action Icons (Search, Track, Cart) */}
+            <div className="flex-1 flex items-center justify-end space-x-2 sm:space-x-4 md:space-x-5">
+              {/* Search Trigger */}
+              <button
+                onClick={() => setIsSearchOpen(true)}
+                className="group p-1.5 text-[#800020] hover:text-duskk-gold active:text-duskk-goldHover focus:outline-none focus-visible:text-duskk-gold transition-colors flex items-center space-x-1.5"
+                title="Search collection"
+                aria-label="Search"
+              >
+                <Search className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.8]" />
+                <span className="hidden lg:inline-block text-[11px] uppercase tracking-[0.18em] font-medium text-[#800020] group-hover:text-duskk-gold group-active:text-duskk-goldHover transition-colors">
+                  SEARCH
                 </span>
-              </div>
-            </Link>
+              </button>
+
+              {/* Track Order Link */}
+              <Link
+                href="/order/track"
+                className="group p-1.5 text-[#800020] hover:text-duskk-gold active:text-duskk-goldHover focus:outline-none focus-visible:text-duskk-gold transition-colors hidden sm:flex items-center space-x-1.5"
+                title="Track your order"
+                aria-label="Track order"
+              >
+                <Compass className="w-5 h-5 stroke-[1.8]" />
+                <span className="hidden lg:inline-block text-[11px] uppercase tracking-[0.18em] font-medium text-[#800020] group-hover:text-duskk-gold group-active:text-duskk-goldHover transition-colors">
+                  TRACK
+                </span>
+              </Link>
+
+              {/* Shopping Bag Button */}
+              <button
+                onClick={openCart}
+                className="relative p-1.5 text-[#800020] hover:text-duskk-gold active:text-duskk-goldHover focus:outline-none focus-visible:text-duskk-gold transition-colors flex items-center"
+                aria-label="View shopping bag"
+              >
+                <ShoppingBag className="w-4 h-4 sm:w-5 sm:h-5 stroke-[1.8]" />
+                {itemCount > 0 && (
+                  <span className="absolute -top-1 -right-1 bg-duskk-900 text-white font-sans text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-white">
+                    {itemCount}
+                  </span>
+                )}
+              </button>
+            </div>
           </div>
 
-          {/* RIGHT: Essential Action Icons (Search, Track, Cart) */}
-          <div className="flex-1 flex items-center justify-end space-x-3 sm:space-x-5 md:space-x-6">
-            {/* Search Trigger */}
-            <button
-              onClick={() => setIsSearchOpen(true)}
-              className="group p-1.5 text-[#800020] hover:text-duskk-gold active:text-duskk-goldHover focus:outline-none focus-visible:text-duskk-gold transition-colors flex items-center space-x-1.5"
-              title="Search collection"
-              aria-label="Search"
-            >
-              <Search className="w-5 h-5 stroke-[1.8]" />
-              <span className="hidden lg:inline-block text-[11px] uppercase tracking-[0.18em] font-medium text-[#800020] group-hover:text-duskk-gold group-active:text-duskk-goldHover transition-colors">
-                SEARCH
-              </span>
-            </button>
-
-            {/* Track Order Link */}
-            <Link
-              href="/order/track"
-              className="group p-1.5 text-[#800020] hover:text-duskk-gold active:text-duskk-goldHover focus:outline-none focus-visible:text-duskk-gold transition-colors hidden sm:flex items-center space-x-1.5"
-              title="Track your order"
-              aria-label="Track order"
-            >
-              <Compass className="w-5 h-5 stroke-[1.8]" />
-              <span className="hidden lg:inline-block text-[11px] uppercase tracking-[0.18em] font-medium text-[#800020] group-hover:text-duskk-gold group-active:text-duskk-goldHover transition-colors">
-                TRACK
-              </span>
-            </Link>
-
-            {/* Shopping Bag Button */}
-            <button
-              onClick={openCart}
-              className="relative p-1.5 text-[#800020] hover:text-duskk-gold active:text-duskk-goldHover focus:outline-none focus-visible:text-duskk-gold transition-colors flex items-center"
-              aria-label="View shopping bag"
-            >
-              <ShoppingBag className="w-5 h-5 stroke-[1.8]" />
-              {itemCount > 0 && (
-                <span className="absolute -top-1 -right-1 bg-duskk-900 text-white font-sans text-[10px] font-bold w-4 h-4 rounded-full flex items-center justify-center border border-white">
-                  {itemCount}
-                </span>
-              )}
-            </button>
-          </div>
+          {/* RIGHT — Merry Christmas Image */}
+          {navAppearance.rightImageUrl && (
+            <div className={`flex-shrink-0 items-center ${rightVisibilityClass}`}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={navAppearance.rightImageUrl}
+                alt="Merry Christmas"
+                className="h-8 sm:h-12 md:h-[80px] w-auto object-contain select-none"
+                onError={(e) => {
+                  (e.target as HTMLImageElement).src = "/images/merry-christmas.webp";
+                }}
+              />
+            </div>
+          )}
         </div>
 
         {/* Expandable Search Modal/Bar */}
@@ -483,12 +563,14 @@ export function Navbar({ initialPromoCoupon }: NavbarProps = {}) {
               <nav className="px-6 py-6 space-y-1">
                 {allNavLinks.map((link: any) => {
                   const isActive = pathname === link.href;
-                  return (
+  return (
                     <Link
                       key={link.name}
                       href={link.href}
                       onClick={() => setIsDrawerOpen(false)}
-                      className={`flex items-center justify-between py-3 px-3 text-xs sm:text-sm font-medium tracking-[0.25em] uppercase rounded transition-all duration-200 ${
+                      className={`flex items-center justify-between py-3 px-3 text-xs sm:text-sm ${
+                        link.isCategory ? "font-bold" : "font-medium"
+                      } tracking-[0.25em] uppercase rounded transition-all duration-200 ${
                         isActive
                           ? "bg-duskk-900 text-duskk-champagne font-semibold pl-4"
                           : link.isSpecial

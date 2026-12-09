@@ -71,6 +71,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { name: "Customers (CRM)", href: isLocalAdmin ? "/admin/customers" : "/customers", slug: "customers", icon: Users },
     { name: "Inventory", href: isLocalAdmin ? "/admin/inventory" : "/inventory", slug: "inventory", icon: Boxes },
     { name: "Homepage CMS", href: isLocalAdmin ? "/admin/cms" : "/cms", slug: "cms", icon: FileEdit },
+    { name: "Navbar Appearance", href: isLocalAdmin ? "/admin/navbar" : "/navbar", slug: "navbar", icon: Sparkles },
     { name: "Customer Experiences", href: isLocalAdmin ? "/admin/customer-experiences" : "/customer-experiences", slug: "customer-experiences", icon: Sparkles },
     { name: "Coupons", href: isLocalAdmin ? "/admin/coupons" : "/coupons", slug: "coupons", icon: Tag },
     { name: "Shipping & Delivery", href: isLocalAdmin ? "/admin/shipping" : "/shipping", slug: "shipping", icon: Truck },
