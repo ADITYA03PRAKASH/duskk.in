@@ -57,7 +57,7 @@ export function MobileCategoryNav({ categories }: MobileCategoryNavProps) {
                   </div>
                 )}
               </div>
-              <span className="mt-1.5 text-[10px] tracking-wider uppercase font-medium text-duskk-900 group-hover:text-duskk-gold transition-colors text-center max-w-[68px] truncate">
+              <span className="mt-1.5 text-[10px] tracking-wider uppercase font-bold text-duskk-900 group-hover:text-duskk-gold transition-colors text-center max-w-[68px] truncate">
                 {cat.name}
               </span>
             </Link>

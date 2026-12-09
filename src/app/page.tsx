@@ -115,7 +115,7 @@ export default async function HomePage() {
                       className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
                     />
                   </div>
-                  <h3 className="font-serif text-sm font-semibold text-duskk-900 group-hover:text-duskk-gold transition">
+                  <h3 className="font-serif text-sm font-bold text-duskk-900 group-hover:text-duskk-gold transition">
                     {cat.name}
                   </h3>
                   <span className="text-[11px] text-duskk-500 mt-0.5">Explore &rarr;</span>

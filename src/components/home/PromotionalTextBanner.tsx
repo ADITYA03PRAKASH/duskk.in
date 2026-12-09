@@ -8,10 +8,10 @@ export function PromotionalTextBanner() {
         <div className="flex md:hidden flex-col items-center justify-center gap-3.5 text-center">
           {/* Row 1 — Side-by-side text with comfortable breathing room */}
           <div className="w-full flex items-center justify-between px-2 sm:px-6 max-w-sm">
-            <span className="font-['Bodoni_Moda',Georgia,serif] text-[30px] sm:text-[36px] uppercase tracking-[0.06em] sm:tracking-[0.08em] font-normal text-duskk-800 whitespace-nowrap leading-none">
+            <span className="font-['Bodoni_Moda',Georgia,serif] text-[18px] sm:text-[22px] uppercase tracking-[0.04em] font-normal text-duskk-800 whitespace-nowrap leading-none">
               CHERISH
             </span>
-            <span className="font-['Bodoni_Moda',Georgia,serif] text-[30px] sm:text-[36px] uppercase tracking-[0.06em] sm:tracking-[0.08em] font-normal text-duskk-800 whitespace-nowrap leading-none">
+            <span className="font-['Bodoni_Moda',Georgia,serif] text-[18px] sm:text-[22px] uppercase tracking-[0.04em] font-normal text-duskk-800 whitespace-nowrap leading-none">
               YOUR LOVE
             </span>
           </div>

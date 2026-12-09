@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { formatPrice, optimizeImageUrl } from "@/lib/utils";
 import { Combo, CustomComboSettings } from "@/types";
 import { useCart } from "@/context/CartContext";
-import { Gift, ArrowRight, Check, ShoppingBag, Zap, Sparkles, Package, Layers } from "lucide-react";
+import { ArrowRight, Check, ShoppingBag, Sparkles, Layers, Zap, Package } from "lucide-react";
 
 export function ComboOffersSection({
   combos,
@@ -93,165 +93,175 @@ export function ComboOffersSection({
           </div>
         )}
 
-        {/* Section Header (Curated Combos) */}
+        {/* Curated Combo Offers — Independent White Panel */}
         {hasCombos && (
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
-            <div>
-              <div className="flex items-center space-x-2 text-duskk-gold mb-2">
-                <Gift className="w-4 h-4" />
-                <span className="text-xs uppercase font-mono tracking-[0.25em]">
+          <div className="bg-white text-duskk-900 rounded-2xl p-6 sm:p-8 md:p-10 shadow-2xl">
+            {/* Section Header */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
+              <div>
+                <span className="text-xs uppercase font-mono tracking-[0.25em] text-duskk-gold block mb-2">
                   CURATED GIFT SETS
                 </span>
+                <h2 className="font-serif text-3xl sm:text-4xl text-[#800020] font-medium">
+                  Exclusive Combo
+                </h2>
               </div>
-              <h2 className="font-serif text-3xl sm:text-4xl text-white font-medium">
-                Exclusive Combo Offers
-              </h2>
-              <p className="text-duskk-300 text-sm mt-2 max-w-lg">
-                Complementary luxury pieces bundled together at exclusive gift prices. Complete with signature luxury gift box packaging.
-              </p>
+
+              <Link
+                href="/combos"
+                className="mt-4 md:mt-0 text-xs uppercase tracking-widest text-duskk-900 hover:text-duskk-gold font-semibold flex items-center space-x-1"
+              >
+                <span>Explore All Combos</span>
+                <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
 
-            <Link
-              href="/combos"
-              className="group inline-flex items-center text-xs uppercase font-mono tracking-widest text-duskk-gold hover:text-white transition mt-4 md:mt-0"
-            >
-              Explore All Combos
-              <ArrowRight className="w-4 h-4 ml-1.5 group-hover:translate-x-1 transition-transform" />
-            </Link>
+            {/* Combos Grid */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6">
+              {combos.slice(0, 4).map((combo) => {
+                const isAdded = addedComboId === combo.id;
+                const pieceCount = combo.itemsCount || combo.items?.length || 2;
+
+                return (
+                  <div
+                    key={combo.id}
+                    className="group relative bg-white border border-duskk-200/70 rounded-none overflow-hidden transition-all duration-300 hover:shadow-lg flex flex-col justify-between"
+                  >
+                    {/* Image Container */}
+                    <div className="relative aspect-square w-full overflow-hidden bg-duskk-cream">
+                      <Link href={`/combos/${combo.slug}`} className="block w-full h-full relative">
+                        <img
+                          src={optimizeImageUrl(
+                            combo.imageUrl ||
+                            (combo.galleryImages && combo.galleryImages[0]) ||
+                            "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=500&q=80",
+                            500
+                          )}
+                          alt={combo.title}
+                          className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500 ease-out"
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      </Link>
+
+                      {/* Discount Badge */}
+                      {combo.savingsPercent ? (
+                        <div className="absolute top-2.5 left-2.5 z-10 pointer-events-none">
+                          <span className="bg-rose-700 text-white text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 shadow-sm">
+                            {combo.savingsPercent}% OFF
+                          </span>
+                        </div>
+                      ) : null}
+
+                      {/* Featured Badge */}
+                      {combo.isFeatured && (
+                        <div className="absolute top-2.5 right-2.5 z-10 bg-black/60 backdrop-blur-sm text-amber-400 p-1.5 rounded-full pointer-events-none">
+                          <Sparkles className="w-3.5 h-3.5" />
+                        </div>
+                      )}
+
+                      {/* Luxury Pieces Count */}
+                      <div className="absolute bottom-2.5 left-2.5 z-10 pointer-events-none">
+                        <span className="bg-white/90 text-duskk-800 text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 shadow-sm border border-duskk-200 inline-flex items-center space-x-1">
+                          <Package className="w-3 h-3 text-duskk-gold" />
+                          <span>{pieceCount} Luxury Pieces</span>
+                        </span>
+                      </div>
+
+                      {/* Desktop Hover Quick Add */}
+                      <div className="absolute bottom-0 inset-x-0 p-3 transform translate-y-full group-hover:translate-y-0 transition-transform duration-300 hidden sm:block z-20">
+                        <button
+                          onClick={() => handleAddCombo(combo)}
+                          disabled={isAdded}
+                          className={`w-full py-2.5 text-xs font-medium uppercase tracking-widest transition flex items-center justify-center space-x-1.5 shadow-md ${
+                            isAdded
+                              ? "bg-emerald-700 text-white"
+                              : "bg-white/95 hover:bg-duskk-900 text-duskk-900 hover:text-white backdrop-blur-sm"
+                          }`}
+                        >
+                          {isAdded ? (
+                            <>
+                              <Check className="w-3.5 h-3.5" />
+                              <span>Added to Bag</span>
+                            </>
+                          ) : (
+                            <>
+                              <ShoppingBag className="w-3.5 h-3.5" />
+                              <span>Add to Bag</span>
+                            </>
+                          )}
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Card Details */}
+                    <div className="p-4 flex flex-col flex-1 justify-between space-y-2.5">
+                      <div>
+                        <Link
+                          href={`/combos/${combo.slug}`}
+                          className="block text-sm font-medium text-duskk-900 hover:text-duskk-gold transition line-clamp-1"
+                        >
+                          {combo.title}
+                        </Link>
+                        {combo.shortDescription ? (
+                          <p className="text-xs text-duskk-500 mt-1 line-clamp-2">
+                            {combo.shortDescription}
+                          </p>
+                        ) : (
+                          <p className="text-xs text-duskk-500 mt-1 line-clamp-1 font-mono">
+                            Includes: {combo.items?.map((i) => i.product.title).join(", ")}
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Pricing, Mobile Add to Bag & Buy Now */}
+                      <div className="pt-2 border-t border-duskk-100 space-y-2.5">
+                        <div className="flex items-center justify-between gap-2">
+                          <div>
+                            <div className="flex items-baseline space-x-2">
+                              <span className="text-base font-serif font-bold text-duskk-900">
+                                {formatPrice(combo.price)}
+                              </span>
+                              {combo.mrp > combo.price && (
+                                <span className="text-xs text-duskk-400 line-through">
+                                  {formatPrice(combo.mrp)}
+                                </span>
+                              )}
+                            </div>
+                            {combo.savingsAmount && combo.savingsAmount > 0 ? (
+                              <p className="text-[11px] text-emerald-700 font-medium mt-0.5">
+                                You save {formatPrice(combo.savingsAmount)}
+                              </p>
+                            ) : null}
+                          </div>
+
+                          <button
+                            onClick={() => handleAddCombo(combo)}
+                            disabled={isAdded}
+                            className={`sm:hidden p-1.5 rounded-full transition disabled:opacity-50 ${
+                              isAdded ? "bg-emerald-700 text-white" : "bg-duskk-900 text-white"
+                            }`}
+                            aria-label={isAdded ? "Added to Bag" : "Add to Bag"}
+                          >
+                            {isAdded ? <Check className="w-3.5 h-3.5" /> : <ShoppingBag className="w-3.5 h-3.5" />}
+                          </button>
+                        </div>
+
+                        <button
+                          onClick={() => handleBuyNow(combo)}
+                          className="w-full py-2 px-3 text-center text-[11px] font-semibold uppercase tracking-wider bg-duskk-gold text-duskk-950 hover:bg-duskk-900 hover:text-white transition flex items-center justify-center space-x-1"
+                        >
+                          <Zap className="w-3.5 h-3.5" />
+                          <span>Buy Now</span>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
           </div>
         )}
-
-        {/* Combos Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {combos.slice(0, 4).map((combo) => {
-            const isAdded = addedComboId === combo.id;
-            const pieceCount = combo.itemsCount || combo.items?.length || 2;
-
-            return (
-              <div
-                key={combo.id}
-                className="group flex flex-col bg-duskk-800/80 border border-duskk-700/80 rounded-xl overflow-hidden hover:border-duskk-gold/60 transition-all duration-300 shadow-lg hover:shadow-2xl"
-              >
-                {/* Image Container with Badges */}
-                <div className="relative aspect-square w-full overflow-hidden bg-duskk-950">
-                  <Link href={`/combos/${combo.slug}`}>
-                    <img
-                      src={optimizeImageUrl(
-                        combo.imageUrl ||
-                        (combo.galleryImages && combo.galleryImages[0]) ||
-                        "https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=500&q=80",
-                        500
-                      )}
-                      alt={combo.title}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                  </Link>
-
-                  {/* Savings / Discount Badge */}
-                  {combo.savingsPercent ? (
-                    <div className="absolute top-3 left-3 bg-duskk-gold text-duskk-950 font-bold text-xs uppercase tracking-wider px-2.5 py-1 rounded shadow">
-                      Save {combo.savingsPercent}%
-                    </div>
-                  ) : null}
-
-                  {/* Items Count Pill */}
-                  <div className="absolute bottom-3 left-3 bg-black/70 backdrop-blur-sm text-white text-[11px] font-medium px-2.5 py-1 rounded-full flex items-center space-x-1">
-                    <Package className="w-3 h-3 text-duskk-gold" />
-                    <span>{pieceCount} Luxury Pieces</span>
-                  </div>
-
-                  {combo.isFeatured && (
-                    <div className="absolute top-3 right-3 bg-black/60 backdrop-blur-sm text-amber-400 p-1.5 rounded-full">
-                      <Sparkles className="w-3.5 h-3.5" />
-                    </div>
-                  )}
-                </div>
-
-                {/* Card Info */}
-                <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
-                  <div>
-                    <Link href={`/combos/${combo.slug}`}>
-                      <h3 className="font-serif text-base font-semibold text-white group-hover:text-duskk-gold transition line-clamp-1">
-                        {combo.title}
-                      </h3>
-                    </Link>
-
-                    {combo.shortDescription ? (
-                      <p className="text-xs text-duskk-400 mt-1 line-clamp-2">
-                        {combo.shortDescription}
-                      </p>
-                    ) : (
-                      <p className="text-xs text-duskk-400 mt-1 line-clamp-1 font-mono">
-                        Includes: {combo.items?.map((i) => i.product.title).join(", ")}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Pricing Details */}
-                  <div className="pt-2 border-t border-duskk-700/60">
-                    <div className="flex items-baseline space-x-2">
-                      <span className="text-lg font-bold font-mono text-duskk-gold">
-                        {formatPrice(combo.price)}
-                      </span>
-                      {combo.mrp > combo.price && (
-                        <span className="text-xs text-duskk-400 font-mono line-through">
-                          {formatPrice(combo.mrp)}
-                        </span>
-                      )}
-                    </div>
-                    {combo.savingsAmount ? (
-                      <p className="text-[11px] text-emerald-400 font-medium mt-0.5">
-                        You save {formatPrice(combo.savingsAmount)}
-                      </p>
-                    ) : null}
-                  </div>
-
-                  {/* Action Buttons */}
-                  <div className="space-y-2 pt-1">
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        onClick={() => handleAddCombo(combo)}
-                        disabled={isAdded}
-                        className={`w-full py-2.5 px-2 text-center text-xs font-semibold uppercase tracking-wider rounded-lg transition flex items-center justify-center space-x-1 border border-duskk-gold/40 disabled:opacity-50 ${
-                          isAdded
-                            ? "bg-emerald-600 text-white border-emerald-600"
-                            : "bg-duskk-900/60 text-white hover:bg-duskk-800"
-                        }`}
-                      >
-                        {isAdded ? (
-                          <>
-                            <Check className="w-3.5 h-3.5 mr-1" />
-                            <span>Added!</span>
-                          </>
-                        ) : (
-                          <>
-                            <ShoppingBag className="w-3.5 h-3.5 mr-1" />
-                            <span>Add To Cart</span>
-                          </>
-                        )}
-                      </button>
-                      <button
-                        onClick={() => handleBuyNow(combo)}
-                        className="w-full py-2.5 px-2 text-center text-xs font-semibold uppercase tracking-wider rounded-lg transition flex items-center justify-center space-x-1 bg-duskk-gold text-duskk-950 hover:bg-white shadow-sm"
-                      >
-                        <Zap className="w-3.5 h-3.5 mr-1" />
-                        <span>Buy Now</span>
-                      </button>
-                    </div>
-                    <Link
-                      href={`/combos/${combo.slug}`}
-                      className="block w-full py-2 text-center text-xs font-semibold uppercase tracking-wider text-duskk-300 bg-duskk-700/60 hover:bg-duskk-700 hover:text-white rounded-lg transition"
-                    >
-                      View Details
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
       </div>
     </section>
   );
