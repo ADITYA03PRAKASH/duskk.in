@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getPageBanner, normalizePageKey } from "@/services/banner.service";
+import { getPageBanner, normalizePageKey, isSupportedBannerKey } from "@/services/banner.service";
 
 export const revalidate = 60;
 
@@ -9,6 +9,9 @@ export async function GET(
 ) {
   try {
     const key = normalizePageKey(params.key);
+    if (!(await isSupportedBannerKey(key))) {
+      return NextResponse.json({ success: false, message: "Banner not found" }, { status: 404 });
+    }
     const banner = await getPageBanner(key);
 
     if (!banner) {

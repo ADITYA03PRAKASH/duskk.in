@@ -128,6 +128,7 @@ const POSITION_OPTIONS: { value: BannerObjectPosition; label: string; desc: stri
 ];
 
 export default function AdminPageBannersPage() {
+  const [pages, setPages] = useState<PageMeta[]>(PAGES);
   const [loading, setLoading] = useState(true);
   const [banners, setBanners] = useState<CategoryPageBannersMap>({});
   const [activeKey, setActiveKey] = useState<string>("earrings");
@@ -158,8 +159,29 @@ export default function AdminPageBannersPage() {
     setLoading(true);
     setErrorMessage(null);
     try {
-      const res = await fetch("/api/admin/banners/pages");
+      const [res, catRes] = await Promise.all([
+        fetch("/api/admin/banners/pages"),
+        fetch("/api/admin/categories?showAll=true"),
+      ]);
       const json = await res.json();
+      if (catRes.ok) {
+        const catJson = await catRes.json();
+        if (catJson?.success && Array.isArray(catJson.data) && catJson.data.length > 0) {
+          const dynamicCats: PageMeta[] = catJson.data.map((c: any) => ({
+            key: c.slug,
+            name: c.name,
+            path: `/category/${c.slug}`,
+            defaultLabel: "COLLECTION",
+            defaultTitle: c.name,
+            defaultDescription:
+              c.description ||
+              `Explore our collection of handcrafted demi-fine ${String(c.name || "").toLowerCase()}. Designed for timeless elegance and effortless everyday luxury.`,
+            type: "category",
+          }));
+          const comboPages = PAGES.filter((p) => p.type === "combo");
+          setPages([...dynamicCats, ...comboPages]);
+        }
+      }
       if (res.ok && json.success) {
         setBanners(json.data || {});
         // Update current draft with saved values

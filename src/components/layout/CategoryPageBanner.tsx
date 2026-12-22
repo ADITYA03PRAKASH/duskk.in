@@ -27,7 +27,8 @@ export function CategoryPageBanner({
   const label = (banner?.label || fallbackLabel).trim();
   const rawDesc = banner?.description ?? fallbackDescription ?? "";
   const description = (typeof rawDesc === "string" ? rawDesc : "").trim();
-  const imageUrl = (banner?.imageUrl || "").trim();
+  const rawImageUrl = (banner?.imageUrl || "").trim();
+  const imageUrl = rawImageUrl.toLowerCase() === "null" ? "" : rawImageUrl;
   const objectPosition = banner?.objectPosition || "center";
   const overlayOpacity = Math.max(0, Math.min(100, banner?.overlayOpacity ?? 40)) / 100;
 

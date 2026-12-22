@@ -4,8 +4,7 @@ import {
   getPageBanner,
   updatePageBanner,
   normalizePageKey,
-  ALLOWED_PAGE_KEYS,
-  SupportedPageKey,
+  isSupportedBannerKey,
 } from "@/services/banner.service";
 
 export const dynamic = "force-dynamic";
@@ -21,9 +20,9 @@ export async function GET(
     }
 
     const key = normalizePageKey(params.key);
-    if (!ALLOWED_PAGE_KEYS.includes(key as SupportedPageKey)) {
+    if (!(await isSupportedBannerKey(key))) {
       return NextResponse.json(
-        { success: false, message: `Unsupported page key "${params.key}". Allowed: ${ALLOWED_PAGE_KEYS.join(", ")}` },
+        { success: false, message: `Unsupported page key "${params.key}".` },
         { status: 404 }
       );
     }
@@ -51,9 +50,9 @@ export async function PUT(
     }
 
     const key = normalizePageKey(params.key);
-    if (!ALLOWED_PAGE_KEYS.includes(key as SupportedPageKey)) {
+    if (!(await isSupportedBannerKey(key))) {
       return NextResponse.json(
-        { success: false, message: `Unsupported page key "${params.key}". Allowed keys: ${ALLOWED_PAGE_KEYS.join(", ")}` },
+        { success: false, message: `Unsupported page key "${params.key}".` },
         { status: 400 }
       );
     }

@@ -13,9 +13,29 @@ export const ALLOWED_PAGE_KEYS = [
   "payals",
   "bracelets",
   "mom-s-magic",
+  "mom-s-pride",
 ] as const;
 
 export type SupportedPageKey = typeof ALLOWED_PAGE_KEYS[number];
+
+export async function isSupportedBannerKey(rawKey: string): Promise<boolean> {
+  const key = normalizePageKey(rawKey);
+  if (!key) return false;
+  if (ALLOWED_PAGE_KEYS.includes(key as SupportedPageKey)) {
+    return true;
+  }
+  try {
+    const { data, error } = await supabaseAdmin
+      .from("categories")
+      .select("id")
+      .eq("slug", key)
+      .maybeSingle();
+    if (error) return false;
+    return Boolean(data?.id);
+  } catch {
+    return false;
+  }
+}
 
 /**
  * Normalizes page keys, e.g. "payal" -> "payals", removes leading slashes, etc.
@@ -190,6 +210,16 @@ export async function getPageBanners(): Promise<CategoryPageBannersMap> {
       }
     }
 
+    for (const [key, val] of Object.entries(savedMap)) {
+      if (!mergedMap[key] && val && typeof val === "object") {
+        mergedMap[key] = {
+          ...val,
+          key,
+          pageKey: key,
+        };
+      }
+    }
+
     return mergedMap;
   } catch (err) {
     console.warn("[BannerService.getPageBanners] Failed to fetch banners, falling back to defaults:", err);
@@ -203,6 +233,26 @@ export async function getPageBanners(): Promise<CategoryPageBannersMap> {
 export async function getPageBanner(rawKey: string): Promise<PageBannerConfig | null> {
   const key = normalizePageKey(rawKey);
   const banners = await getPageBanners();
+  if (key === "mom-s-pride") {
+    try {
+      const { data } = await supabaseAdmin
+        .from("site_settings")
+        .select("value")
+        .eq("key", SITE_SETTINGS_KEY_PAGE_BANNERS)
+        .maybeSingle();
+      const savedMap = (data?.value && typeof data.value === "object" ? data.value : {}) as Record<string, any>;
+      if (!savedMap["mom-s-pride"] && savedMap["mom-s-magic"]) {
+        return {
+          ...banners["mom-s-magic"],
+          key: "mom-s-pride",
+          pageKey: "mom-s-pride",
+          pagePath: "/category/mom-s-pride",
+        };
+      }
+    } catch {
+      // Fall through to standard lookup
+    }
+  }
   return banners[key] || null;
 }
 
@@ -215,12 +265,25 @@ export async function updatePageBanner(
 ): Promise<PageBannerConfig> {
   const key = normalizePageKey(rawKey);
 
-  if (!ALLOWED_PAGE_KEYS.includes(key as SupportedPageKey)) {
-    throw new Error(`Unsupported page key "${rawKey}". Must be one of: ${ALLOWED_PAGE_KEYS.join(", ")}`);
+  if (!(await isSupportedBannerKey(key))) {
+    throw new Error(`Unsupported page key "${rawKey}".`);
   }
 
   const currentMap = await getPageBanners();
-  const currentBanner = currentMap[key] || getDefaultPageBanners()[key];
+  const currentBanner = currentMap[key] ||
+    getDefaultPageBanners()[key] || {
+      key,
+      pageKey: key,
+      pageName: key,
+      pagePath: `/category/${key}`,
+      isEnabled: true,
+      imageUrl: null,
+      title: key,
+      label: "COLLECTION",
+      description: null,
+      objectPosition: "center" as BannerObjectPosition,
+      overlayOpacity: 40,
+    };
 
   // Validate objectPosition
   const validPositions: BannerObjectPosition[] = ["center", "top", "bottom", "left", "right"];
@@ -247,7 +310,11 @@ export async function updatePageBanner(
   if (updates.imageUrl === null || updates.imageUrl === "") {
     finalImageUrl = null;
   } else if (updates.imageUrl !== undefined) {
-    finalImageUrl = String(updates.imageUrl).trim();
+    const trimmed = String(updates.imageUrl).trim();
+    finalImageUrl = !trimmed || trimmed.toLowerCase() === "null" ? null : trimmed;
+  }
+  if (typeof finalImageUrl === "string" && (!finalImageUrl.trim() || finalImageUrl.trim().toLowerCase() === "null")) {
+    finalImageUrl = null;
   }
 
   const updatedBanner: PageBannerConfig = {
@@ -281,21 +348,6 @@ export async function updatePageBanner(
 
   if (error) {
     throw new Error(`Database error saving banner: ${error.message}`);
-  }
-
-  // If this is a category page and imageUrl is updated, also sync categories.image_url for consistency
-  if (["earrings", "necklaces", "rings", "payals", "bracelets", "mom-s-magic"].includes(key) && updates.imageUrl !== undefined) {
-    try {
-      await supabaseAdmin
-        .from("categories")
-        .update({
-          image_url: updatedBanner.imageUrl || null,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("slug", key);
-    } catch (catSyncErr) {
-      console.warn(`[BannerService] Optional category image_url sync failed for ${key}:`, catSyncErr);
-    }
   }
 
   // Revalidate relevant storefront caches
