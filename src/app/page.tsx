@@ -72,13 +72,13 @@ export default async function HomePage() {
         <PromotionalTextBanner />
 
         {/* 3. FEATURED CATEGORIES — Desktop/Tablet only; on mobile, horizontal MobileCategoryNav is shown above Hero */}
-        <section className="hidden md:block py-20 lg:py-8 bg-duskk-cream">
+        <section className="hidden md:block py-20 lg:py-8 bg-[#8B0000] text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-xl mx-auto mb-14">
               <span className="text-xs uppercase font-mono tracking-[0.25em] text-duskk-gold block mb-2">
                 CURATED ATELIER
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#800020] font-medium">
+              <h2 className="font-serif text-3xl sm:text-4xl text-white font-medium">
                 Shop By Category
               </h2>
               <div className="w-12 h-0.5 bg-duskk-gold mx-auto mt-4" />
@@ -129,20 +129,20 @@ export default async function HomePage() {
         <ComboOffersSection combos={combos} builderSettings={customComboSettings} />
 
         {/* 3. NEW ARRIVALS & FEATURED PIECES */}
-        <section className="py-20 bg-white">
+        <section className="py-20 bg-[#8B0000] text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
               <div>
-                <span className="text-xs uppercase font-mono tracking-[0.25em] text-duskk-gold block mb-2">
+                <span className="text-xs uppercase font-mono tracking-[0.25em] text-[#D4AF37] block mb-2">
                   FRESH AT THE VAULT
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#800020] font-medium">
+                <h2 className="font-serif text-3xl sm:text-4xl text-white font-medium">
                   New Arrivals
                 </h2>
               </div>
               <Link
                 href="/shop?sort=newest"
-                className="mt-4 md:mt-0 text-xs uppercase tracking-widest text-duskk-900 hover:text-duskk-gold font-semibold flex items-center space-x-1"
+                className="mt-4 md:mt-0 text-xs uppercase tracking-widest text-[#F5E6E6] hover:text-[#D4AF37] font-semibold flex items-center space-x-1"
               >
                 <span>View All New Additions</span>
                 <ArrowRight className="w-4 h-4" />
@@ -197,14 +197,14 @@ export default async function HomePage() {
         )}
 
         {/* 5. BEST SELLERS */}
-        <section className="py-20 bg-duskk-cream">
+        <section className="py-20 bg-[#8B0000] text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex flex-col md:flex-row md:items-end justify-between mb-12">
               <div>
                 <span className="text-xs uppercase font-mono tracking-[0.25em] text-duskk-gold block mb-2">
                   MOST-LOVED DESIGNS
                 </span>
-                <h2 className="font-serif text-3xl sm:text-4xl text-[#800020] font-medium">
+                <h2 className="font-serif text-3xl sm:text-4xl text-white font-medium">
                   Best Sellers
                 </h2>
               </div>
@@ -273,13 +273,13 @@ export default async function HomePage() {
         </section>
 
         {/* 7. WHY DUSKK PILLARS */}
-        <section className="py-20 bg-duskk-cream">
+        <section className="py-20 bg-[#8B0000] text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center max-w-xl mx-auto mb-14">
               <span className="text-xs uppercase font-mono tracking-[0.25em] text-duskk-gold block mb-2">
                 UNCOMPROMISING QUALITY
               </span>
-              <h2 className="font-serif text-3xl sm:text-4xl text-[#800020] font-medium">
+              <h2 className="font-serif text-3xl sm:text-4xl text-white font-medium">
                 The DUSKK Standard
               </h2>
             </div>
@@ -330,7 +330,7 @@ export default async function HomePage() {
 
         {/* 8. TESTIMONIALS / CUSTOMER EXPERIENCES */}
         {testimonials && testimonials.length > 0 && (
-          <section className="py-20 bg-white">
+          <section className="py-20 bg-[#8B0000] text-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
               <span className="text-xs uppercase font-mono tracking-[0.25em] text-duskk-gold block mb-2">
                 {testimonialSection.eyebrow || "CUSTOMER EXPERIENCES"}
