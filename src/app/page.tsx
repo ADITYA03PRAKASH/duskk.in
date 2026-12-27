@@ -233,7 +233,7 @@ export default async function HomePage() {
               <div className="w-full max-w-[280px] sm:max-w-[290px] md:w-[290px] lg:w-[300px] flex-shrink-0">
                 <div className="relative w-full h-[350px] sm:h-[360px] overflow-hidden shadow-xl border border-duskk-200/80">
                   <img
-                    src="https://i.pinimg.com/736x/5a/bd/84/5abd84ac52a6b23b4d28f69d9252214f.jpg"
+                    src="/images/duskk-story.jpg"
                     alt="DUSKK Craftsmanship — Crafted For The Modern Muse"
                     loading="lazy"
                     decoding="async"
