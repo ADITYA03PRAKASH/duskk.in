@@ -29,7 +29,7 @@ export function MobileCategoryNav({ categories }: MobileCategoryNavProps) {
   return (
     <section
       aria-label="Category Navigation"
-      className="block md:hidden bg-[#8B0000] border-b border-white/15 py-3"
+      className="block md:hidden bg-[#FAF8F5] border-b border-[#EAE3DA]/80 py-3"
     >
       <div className="flex items-center space-x-4 overflow-x-auto px-4 scroll-smooth no-scrollbar [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {activeCategories.map((cat) => {
@@ -57,7 +57,7 @@ export function MobileCategoryNav({ categories }: MobileCategoryNavProps) {
                   </div>
                 )}
               </div>
-              <span className="mt-1.5 text-[10px] tracking-wider uppercase font-bold text-white group-hover:text-[#D4AF37] transition-colors text-center max-w-[68px] truncate">
+              <span className="mt-1.5 text-[10px] tracking-wider uppercase font-bold text-duskk-900 group-hover:text-duskk-gold transition-colors text-center max-w-[68px] truncate">
                 {cat.name}
               </span>
             </Link>
