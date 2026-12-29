@@ -357,7 +357,7 @@ export function NavbarClient({ initialPromoCoupon, initialAppearance }: NavbarPr
           }`}
         style={{ backgroundColor: navAppearance.outerBgColor }}
       >
-        <div className="max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 sm:gap-4">
+        <div className="relative max-w-7xl mx-auto px-2 sm:px-6 lg:px-8 flex items-center justify-between gap-1.5 sm:gap-4">
           {/* LEFT — Santa Image */}
           {navAppearance.leftImageUrl && (
             <div className={`flex-shrink-0 items-center ${leftVisibilityClass}`}>
@@ -375,7 +375,7 @@ export function NavbarClient({ initialPromoCoupon, initialAppearance }: NavbarPr
 
           {/* CENTER — DUSKK Navbar Capsule */}
           <div
-            className="flex-1 max-w-4xl rounded-full px-3 sm:px-5 md:px-7 py-1.5 sm:py-2 flex items-center justify-between shadow-sm min-w-0"
+            className="flex-1 max-w-4xl mx-auto rounded-full px-3 sm:px-5 md:px-7 py-1.5 sm:py-2 flex items-center justify-between shadow-sm min-w-0"
             style={{ backgroundColor: navAppearance.capsuleBgColor, color: navAppearance.textColor }}
           >
             {/* LEFT: Hamburger Menu Button */}
@@ -393,7 +393,7 @@ export function NavbarClient({ initialPromoCoupon, initialAppearance }: NavbarPr
             </div>
 
             {/* CENTER: Prominent Centered DUSKK Brand Logo */}
-            <div className="flex-shrink-0 flex items-center justify-center text-center px-1 sm:px-2">
+            <div className="flex-shrink-0 flex items-center justify-center text-center px-1 sm:px-2 md:absolute md:left-1/2 md:-translate-x-1/2">
               <Link href="/" className="inline-flex flex-col items-center group">
                 <div className="flex items-center justify-center">
                   {/* Original Gold Monogram D Logo — Enhanced Size */}
