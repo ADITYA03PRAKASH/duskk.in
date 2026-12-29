@@ -46,6 +46,19 @@ export default function AdminNavbarPage() {
   }, []);
 
   const handleUpload = async (side: "left" | "right", file: File) => {
+    if (!file.type.match(/^image\/(jpeg|png|webp)$/)) {
+      setMessage({ type: "error", text: "Please select a valid image file (JPEG, PNG, or WebP)." });
+      return;
+    }
+
+    if (file.size > 4 * 1024 * 1024) {
+      setMessage({
+        type: "error",
+        text: "Image file exceeds the 4MB upload limit. Please compress or resize the image before uploading.",
+      });
+      return;
+    }
+
     setUploadingSide(side);
     setMessage(null);
     try {
@@ -57,10 +70,20 @@ export default function AdminNavbarPage() {
         method: "POST",
         body: formData,
       });
-      const json = await res.json();
+      const rawText = await res.text();
+      let json: any = null;
+      try {
+        json = rawText ? JSON.parse(rawText) : null;
+      } catch {
+        if (res.status === 413 || rawText.toLowerCase().includes("request entity too large")) {
+          throw new Error("Image file is too large for the server (max 4MB). Please compress it and try again.");
+        }
+        throw new Error(rawText || `Upload failed (HTTP ${res.status})`);
+      }
+
       const uploadedUrl = json?.data?.publicUrl || json?.data?.url;
       if (!res.ok || json?.success !== true || !uploadedUrl) {
-        throw new Error(json?.message || "Upload failed");
+        throw new Error(json?.message || `Upload failed (HTTP ${res.status})`);
       }
 
       setDraft((prev) => ({
