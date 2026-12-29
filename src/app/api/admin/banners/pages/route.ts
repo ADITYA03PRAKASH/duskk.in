@@ -13,11 +13,18 @@ export async function GET(req: NextRequest) {
 
     const banners = await getPageBanners();
 
-    return NextResponse.json({
-      success: true,
-      data: banners,
-      allowedKeys: ALLOWED_PAGE_KEYS,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        data: banners,
+        allowedKeys: ALLOWED_PAGE_KEYS,
+      },
+      {
+        headers: {
+          "Cache-Control": "no-store, max-age=0",
+        },
+      }
+    );
   } catch (error: any) {
     console.error("GET /api/admin/banners/pages error:", error);
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });

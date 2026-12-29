@@ -167,6 +167,20 @@ export function getDefaultPageBanners(): CategoryPageBannersMap {
       overlayOpacity: 40,
       updatedAt: new Date().toISOString(),
     },
+    "mom-s-pride": {
+      pageKey: "mom-s-pride",
+      pageName: "Mom's Pride",
+      pagePath: "/category/mom-s-pride",
+      isEnabled: true,
+      imageUrl: "https://res.cloudinary.com/tqc2uioh/image/upload/f_auto,q_auto/Romantic_Jewelry_on_Marble_Pedestals",
+      title: "Mom's Pride",
+      label: "MOM'S PRIDE",
+      description:
+        "Some love stories are forever, and a mom's love is the most beautiful of them all. Explore meaningful jewellery that makes every moment with her even more special.",
+      objectPosition: "center",
+      overlayOpacity: 40,
+      updatedAt: new Date().toISOString(),
+    },
   };
 }
 
@@ -194,14 +208,14 @@ export async function getPageBanners(): Promise<CategoryPageBannersMap> {
     for (const key of ALLOWED_PAGE_KEYS) {
       if (savedMap[key]) {
         mergedMap[key] = {
-          ...defaults[key],
+          ...(defaults[key] || {}),
           ...savedMap[key],
           key: key,
           pageKey: key,
-          pageName: defaults[key].pageName,
-          pagePath: defaults[key].pagePath,
+          pageName: defaults[key]?.pageName || savedMap[key]?.pageName || key,
+          pagePath: defaults[key]?.pagePath || savedMap[key]?.pagePath || `/category/${key}`,
         };
-      } else {
+      } else if (defaults[key]) {
         mergedMap[key] = {
           ...defaults[key],
           key: key,

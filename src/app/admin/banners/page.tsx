@@ -160,8 +160,8 @@ export default function AdminPageBannersPage() {
     setErrorMessage(null);
     try {
       const [res, catRes] = await Promise.all([
-        fetch("/api/admin/banners/pages"),
-        fetch("/api/admin/categories?showAll=true"),
+        fetch("/api/admin/banners/pages", { cache: "no-store" }),
+        fetch("/api/admin/categories?showAll=true", { cache: "no-store" }),
       ]);
       const json = await res.json();
       if (catRes.ok) {

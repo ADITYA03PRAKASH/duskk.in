@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getPageBanner, normalizePageKey, isSupportedBannerKey } from "@/services/banner.service";
 
-export const revalidate = 60;
+export const dynamic = "force-dynamic";
 
 export async function GET(
   req: NextRequest,
@@ -18,7 +18,14 @@ export async function GET(
       return NextResponse.json({ success: false, message: "Banner not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ success: true, data: banner });
+    return NextResponse.json(
+      { success: true, data: banner },
+      {
+        headers: {
+          "Cache-Control": "no-store, max-age=0",
+        },
+      }
+    );
   } catch (error: any) {
     return NextResponse.json({ success: false, message: error.message }, { status: 500 });
   }
